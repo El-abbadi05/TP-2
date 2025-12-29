@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        #MAS { width: 200px; height: 100px; background-color: yellow; border: 1px solid #000; text-align: center; line-height: 100px; }
+    </style>
+</head>
+<body>
+    
+    <h3>Exercice 1 : Changer la couleur</h3>
+    <div id="MAS">Couleur d'origine</div>
+    <br>
+    <button onclick="changerCouleur()">Changer la couleur</button>
+
+    <script>
+        function changerCouleur() {
+            var element = document.getElementById("MAS");
+            if(element.style.backgroundColor == "red") {
+                element.style.backgroundColor = "yellow";
+            } else {
+                element.style.backgroundColor = "red";
+            }
+        }
+    </script>
+    <h3>Exercice 2 : Afficher / Masquer</h3>
+    <button onclick="basculerTexte()">Masquer le texte</button>
+    <p id="texteSecret">VIVE LE MAS</p>
+
+    <script>
+        function basculerTexte() {
+            var p = document.getElementById("texteSecret");
+            if (p.style.display === "none") {
+                p.style.display = "block";
+            } else {
+                p.style.display = "none";
+            }
+        }
+    </script>
+     
+     <h3>Exercice 3 : Validation</h3>
+    <form name="Form" onclick="return validerForm()">
+        Nom: <input type="text" name="nom" id="nom"><br><br>
+        Email: <input type="text" name="email" id="email"><br><br>
+        <input type="button" value="valider">
+    </form>
+
+    <script>
+        function validerForm() {
+            var nom = document.getElementById("nom").value;
+            var email = document.getElementById("email").value;
+
+            if (nom === "" || email === "") {
+                alert("Veuillez remplir tous les champs !");
+                return false; 
+            }
+            alert("Formulaire envoyé !");
+            return true;
+        }
+    </script>
+    <h3>Exercice 4 : Calculatrice</h3>
+    <input type="text" id="ecran" readonly style="width: 100px; text-align: right;"><br><br>
+    
+    <button onclick="ajout('7')">7</button> <button onclick="ajout('8')">8</button> <button onclick="ajout('9')">9</button> <button onclick="ajout('+')">+</button><br>
+    <button onclick="ajout('4')">4</button> <button onclick="ajout('5')">5</button> <button onclick="ajout('6')">6</button> <button onclick="ajout('-')">-</button><br>
+    <button onclick="ajout('1')">1</button> <button onclick="ajout('2')">2</button> <button onclick="ajout('3')">3</button> <button onclick="ajout('*')">*</button><br>
+    <button onclick="calculer()">=</button> <button onclick="ajout('0')">0</button> <button onclick="effacer()">C</button> <button onclick="ajout('/')">/</button>
+
+    <script>
+        function ajout(val) {
+            document.getElementById("ecran").value += val;
+        }
+        function effacer() {
+            document.getElementById("ecran").value = "";
+        }
+        function calculer() {
+            var resultat = eval(document.getElementById("ecran").value);
+            document.getElementById("ecran").value = resultat;
+        }
+    </script>
+  
+    <style>
+        .menu-content { display: none; background: white; padding: 10px; border: 1px solid #ccc; }
+        .titre { cursor: pointer; background: gray; padding: 5px; }
+    </style>
+
+    <h3>Exercice 6 : Menu Déroulant</h3>
+    
+    <div class="titre" onclick="toggleMenu()">▼ Cliquez pour le menu</div>
+    <div id="Menu" class="menu-content">
+        <p>REAL MADRID</p>
+        <p>MAGHREB DE FES</p>
+        <p>MAROC</p>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("Menu");
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+    </script>
+<body onload="demarrerTimer()">
+    <h3>Exercice 7 : Timer</h3>
+    <p>Temps écoulé depuis le chargement : <span id="chrono">0</span> secondes</p>
+
+    <script>
+        var secondes = 0;
+        function demarrerTimer() {
+            setInterval(function() {
+                secondes++;
+                document.getElementById("chrono").innerText = secondes;
+            }, 1000); 
+        }
+    </script>
+</body>
+</body>
+</html>

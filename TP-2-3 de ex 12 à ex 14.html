@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        #container {
+            display: grid;
+            gap: 15px; 
+        }
+
+        .box {
+            background-color: blue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Exercice 12 :</h2>
+
+    <div id="container">
+        <div class="box">MAS</div>
+        <div class="box">RMA</div>
+        <div class="box">FCB</div>
+        <div class="box">MAR</div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        function adapterLayout() {
+            const largeurEcran = window.innerWidth;
+            if (largeurEcran > 800) {
+                container.style.gridTemplateColumns = "1fr 1fr";
+            } 
+            else {
+                container.style.gridTemplateColumns = "1fr";
+            }
+        }
+        window.addEventListener('resize', adapterLayout);
+        adapterLayout();
+    </script>
+    
+    <h3>Exercice 13 : Progression</h3>
+    <div id="barreFond">
+        <div id="barreProgression">0%</div>
+    </div>
+    <br>
+    <button onclick="lancerAnimation()">Démarrer</button>
+    <style>
+        #barreFond { width: 100%; background-color: gray; }
+        #barreProgression { width: 0%; height: 30px; background-color: green; text-align: center; color: black; }
+    </style>
+    <script>
+        function lancerAnimation() {
+            var elem = document.getElementById("barreProgression");
+            var largeur = 0;
+            var id = setInterval(frame, 50); 
+
+            function frame() {
+                if (largeur >= 100) {
+                    clearInterval(id); 
+                } else {
+                    largeur++;
+                    elem.style.width = largeur + '%';
+                    elem.innerText = largeur + '%';
+                }
+            }
+        }
+    </script>
+
+
+    <h3>Exercice 14 : Drag & Drop</h3>
+    
+    <div id="zone1" class="zone" ondrop="deposer(event)" ondragover="autoriserDrop(event)">
+        <div id="objet" draggable="true" ondragstart="glisser(event)">Déplacez-moi</div>
+    </div>
+
+    <div id="zone2" class="zone" ondrop="deposer(event)" ondragover="autoriserDrop(event)"></div>
+    <style>
+        .zone { width: 200px; height: 100px; border: 1px solid black; padding: 10px; display: inline-block; vertical-align: top;}
+        #objet { width: 180px; background-color: blue; padding: 5px; cursor: move; }
+    </style>
+    <script>
+        function autoriserDrop(ev) {
+            ev.preventDefault(); 
+        }
+
+        function glisser(ev) {
+            ev.dataTransfer.setData("text", ev.target.id); 
+        }
+
+        function deposer(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            ev.target.appendChild(document.getElementById(data)); 
+        }
+    </script>
+    
+
+</body>
+</html>

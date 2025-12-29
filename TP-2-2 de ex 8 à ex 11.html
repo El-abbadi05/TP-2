@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .boite { width: 150px; height: 150px; background-color: yellow; color: black; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <h3>Exercice 8 : Souris</h3>
+    <div id="maBoite" class="boite" 
+         onmouseover="survol()" 
+         onmouseout="quitter()">
+         Passez la souris
+    </div>
+
+    <script>
+        function survol() {
+            var div = document.getElementById("maBoite");
+            div.style.backgroundColor = "blue";
+            div.innerText = "Souris dessus !";
+        }
+
+        function quitter() {
+            var div = document.getElementById("maBoite");
+            div.style.backgroundColor = "yellow";
+            div.innerText = "Passez la souris";
+        }
+    </script>
+    
+    <h3>Exercice 9 : To-Do List</h3>
+    <input type="text" id="tache" placeholder="Nouvelle tache ">
+    <button onclick="ajouter()">Ajouter</button>
+    <ul id="liste"></ul>
+
+    <script>
+        function ajouter() {
+            var input = document.getElementById("tache");
+            var texte = input.value;
+            if(texte === "") return;
+
+            var li = document.createElement("li");
+            li.innerHTML = texte + " <button onclick='supprimer(this)'>Supprimer</button>";
+            
+            
+            li.onclick = function() {
+                 
+                 if (event.target.tagName !== 'BUTTON') {
+                    this.style.textDecoration = "line-through";
+                 }
+            };
+
+            document.getElementById("liste").appendChild(li);
+            input.value = "";
+        }
+
+        function supprimer(btn) {
+            var li = btn.parentNode;
+            li.parentNode.removeChild(li);
+        }
+    </script>
+   
+    <style>
+        #modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border: 2px solid black; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+    </style>
+
+    <h3>Exercice 10 : Modale</h3>
+    <button onclick="ouvrirModal()">Ouvrir la modale</button>
+
+    <div id="overlay"></div>
+    <div id="modal">
+        <p>HALA MADRID</p>
+        <button onclick="fermerModal()">Fermer</button>
+    </div>
+
+    <script>
+        function ouvrirModal() {
+            document.getElementById("modal").style.display = "block";
+            document.getElementById("overlay").style.display = "block";
+        }
+        function fermerModal() {
+            document.getElementById("modal").style.display = "none";
+            document.getElementById("overlay").style.display = "none";
+        }
+    </script>
+    
+    <h3>Exercice 11 : Filtrage</h3>
+    <input type="text" id="recherche" onkeyup="filtrer()" placeholder="Rechercher...">
+    <ul id="listeProduits">
+        <li>Ordinateur</li>
+        <li>Smartphone</li>
+        <li>Clavier</li>
+        <li>Souris</li>
+        <li>Ecran</li>
+    </ul>
+
+    <script>
+        function filtrer() {
+            var saisie = document.getElementById("recherche").value.toLowerCase();
+            var items = document.getElementById("listeProduits").getElementsByTagName("li");
+
+            for (var i = 0; i < items.length; i++) {
+                var texte = items[i].innerText.toLowerCase();
+                if (texte.indexOf(saisie) > -1) {
+                    items[i].style.display = "";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+    
+
+</body>
+</html>
